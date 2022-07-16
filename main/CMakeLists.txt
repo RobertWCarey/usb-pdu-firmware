@@ -1,2 +1,2 @@
-idf_component_register(SRCS "2-0024.c"
+idf_component_register(SRCS "main.c" "wifi.c"
                     INCLUDE_DIRS ".")
