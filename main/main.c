@@ -7,9 +7,12 @@
 #include "freertos/task.h"
 #include "esp_log.h"
 #include "nvs_flash.h"
+#include "esp_event.h"
+
 
 #include "wifi.h"
 #include "channel.h"
+#include "http_server.h"
 
 static const char *TAG = "main";
 
@@ -28,11 +31,9 @@ void app_main(void)
     }
     ESP_ERROR_CHECK(ret);
 
-    wifi_init_sta(CONFIG_WIFI_SSID, CONFIG_WIFI_PASSWORD);
+    ESP_ERROR_CHECK(esp_event_loop_create_default());
 
-    for (;;)
-    {
-        ESP_LOGI(TAG, "Hello World!\n");
-        vTaskDelay(1000 / portTICK_PERIOD_MS);
-    }
+    http_server_init();
+
+    wifi_init_sta(CONFIG_WIFI_SSID, CONFIG_WIFI_PASSWORD);
 }
