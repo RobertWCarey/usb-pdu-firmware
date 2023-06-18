@@ -8,8 +8,7 @@
 
 #include "comms.h"
 #include "channel.h"
-
-static const char *TAG = "main";
+#include "touch_sensor.h"
 
 void app_main(void)
 {
@@ -17,5 +16,8 @@ void app_main(void)
        Will do this in hardware for the next revision. */
     channel_init();
 
+    touch_sensor_init();
+#ifdef CONFIG_COMMS_ENABLED
     comms_init();
+#endif
 }
