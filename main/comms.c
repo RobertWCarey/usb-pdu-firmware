@@ -21,5 +21,5 @@ void comms_init(void)
     http_server_init();
 
     ESP_LOGI(TAG, "Initialise wifi");
-    wifi_init_sta(CONFIG_WIFI_SSID, CONFIG_WIFI_PASSWORD);
+    wifi_init();
 }

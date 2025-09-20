@@ -4,4 +4,4 @@
 
 #pragma once
 
-void wifi_init_sta(char *ssid, char *password);
+void wifi_init();
