@@ -2,13 +2,13 @@
  * Copyright 2022 Robert Carey
  */
 
-#include "esp_log.h"
 #include "esp_err.h"
 #include "esp_event.h"
+#include "esp_log.h"
 
 #include "comms.h"
-#include "wifi.h"
 #include "http_server.h"
+#include "wifi.h"
 
 static const char *TAG = "comms";
 

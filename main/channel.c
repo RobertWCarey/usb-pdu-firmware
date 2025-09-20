@@ -12,8 +12,9 @@
 
 static const char *TAG = "channel";
 
-#define CHANNELS_PIN_SEL  ((1ULL << CHANNEL_1_EN) | (1ULL << CHANNEL_2_EN) |\
-                           (1ULL << CHANNEL_3_EN) | (1ULL << CHANNEL_4_EN))
+#define CHANNELS_PIN_SEL                                                      \
+    ((1ULL << CHANNEL_1_EN) | (1ULL << CHANNEL_2_EN) | (1ULL << CHANNEL_3_EN) \
+     | (1ULL << CHANNEL_4_EN))
 
 #define CHANNEL_NVS_NAMESPACE "channel"
 #define CHANNEL_STATE_KEY "state"
@@ -33,11 +34,16 @@ static uint32_t get_gpio_num(enum channels channel)
 {
     switch (channel)
     {
-    case CH_1: return CHANNEL_1_EN;
-    case CH_2: return CHANNEL_2_EN;
-    case CH_3: return CHANNEL_3_EN;
-    case CH_4: return CHANNEL_4_EN;
-    default: return CHANNEL_1_EN;
+    case CH_1:
+        return CHANNEL_1_EN;
+    case CH_2:
+        return CHANNEL_2_EN;
+    case CH_3:
+        return CHANNEL_3_EN;
+    case CH_4:
+        return CHANNEL_4_EN;
+    default:
+        return CHANNEL_1_EN;
     }
 
     // We shouldn't reach this point
@@ -50,12 +56,14 @@ static void channel_update_state(void)
 
     ESP_LOGI(TAG, "Update to new channel state 0x%lx", channel_data.state);
     err = nvs_set_u32(channel_data.nvs_handle, CHANNEL_STATE_KEY, channel_data.state);
-    if (err != ESP_OK) {
+    if (err != ESP_OK)
+    {
         ESP_LOGE(TAG, "Error (%s) Failed to write channel state to NVS", esp_err_to_name(err));
     }
 
     err = nvs_commit(channel_data.nvs_handle);
-    if (err != ESP_OK) {
+    if (err != ESP_OK)
+    {
         ESP_LOGE(TAG, "Failed to commit NVS changes!");
     }
 
@@ -84,11 +92,11 @@ void channel_init(void)
     io_conf.pull_up_en = 0;
     gpio_config(&io_conf);
 
-
     esp_err_t err;
     ESP_LOGI(TAG, "\nOpening Non-Volatile Storage (NVS) handle...");
     err = nvs_open(CHANNEL_NVS_NAMESPACE, NVS_READWRITE, &channel_data.nvs_handle);
-    if (err != ESP_OK) {
+    if (err != ESP_OK)
+    {
         ESP_LOGE(TAG, "Error (%s) opening NVS handle!", esp_err_to_name(err));
         return;
     }

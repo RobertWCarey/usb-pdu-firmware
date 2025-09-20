@@ -4,7 +4,8 @@
 
 #pragma once
 
-enum channels{
+enum channels
+{
     CH_1,
     CH_2,
     CH_3,

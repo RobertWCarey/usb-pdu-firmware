@@ -2,15 +2,15 @@
  * Copyright 2022 Robert Carey
  */
 
-#include <string.h>
-#include "stdio.h"
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
-#include "freertos/event_groups.h"
-#include "esp_system.h"
-#include "esp_wifi.h"
 #include "esp_event.h"
 #include "esp_log.h"
+#include "esp_system.h"
+#include "esp_wifi.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/event_groups.h"
+#include "freertos/task.h"
+#include "stdio.h"
+#include <string.h>
 
 #include "lwip/err.h"
 #include "lwip/sys.h"
@@ -27,8 +27,8 @@ static const char *TAG = "wifi";
 
 static int s_retry_num = 0;
 
-static void event_handler(void *arg, esp_event_base_t event_base,
-                          int32_t event_id, void *event_data)
+static void event_handler(void *arg, esp_event_base_t event_base, int32_t event_id,
+                          void *event_data)
 {
     if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_START)
     {
@@ -57,7 +57,7 @@ static void event_handler(void *arg, esp_event_base_t event_base,
     }
     else if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_CONNECTED)
     {
-         ESP_LOGI(TAG, "connected to ap");
+        ESP_LOGI(TAG, "connected to ap");
     }
 }
 
@@ -70,23 +70,25 @@ void wifi_init_sta(char *ssid, char *password)
     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_wifi_init(&cfg));
 
-    ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID,
-                                               &event_handler, NULL));
-    ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP,
-                                               &event_handler, NULL));
+    ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &event_handler, NULL));
+    ESP_ERROR_CHECK(
+        esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &event_handler, NULL));
 
     wifi_config_t wifi_config = {
-        .sta = {
-            /* Setting a password implies station will connect to all security modes including WEP/WPA.
-             * However these modes are deprecated and not advisable to be used. Incase your Access point
-             * doesn't support WPA2, these mode can be enabled by commenting below line */
-            .threshold.authmode = WIFI_AUTH_WPA2_PSK,
+        .sta =
+            {
+                /* Setting a password implies station will connect to all security modes including
+                 * WEP/WPA. However these modes are deprecated and not advisable to be used. Incase
+                 * your Access point doesn't support WPA2, these mode can be enabled by commenting
+                 * below line */
+                .threshold.authmode = WIFI_AUTH_WPA2_PSK,
 
-            .pmf_cfg = {
-                .capable = true,
-                .required = false,
+                .pmf_cfg =
+                    {
+                        .capable = true,
+                        .required = false,
+                    },
             },
-        },
     };
     memcpy((char *)wifi_config.sta.ssid, ssid, sizeof(wifi_config.sta.ssid));
     memcpy((char *)wifi_config.sta.password, password, sizeof(wifi_config.sta.password));

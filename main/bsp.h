@@ -6,10 +6,10 @@
 
 #include "soc/touch_sensor_channel.h"
 
-#define CHANNEL_1_EN    23
-#define CHANNEL_2_EN    22
-#define CHANNEL_3_EN    21
-#define CHANNEL_4_EN    19
+#define CHANNEL_1_EN 23
+#define CHANNEL_2_EN 22
+#define CHANNEL_3_EN 21
+#define CHANNEL_4_EN 19
 
 #define TOUCH_PAD_NUM 5
 #define TOUCH_PAD_PWR TOUCH_PAD_GPIO4_CHANNEL
