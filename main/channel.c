@@ -5,6 +5,9 @@
 #include "bsp.h"
 #include "channel.h"
 #include "driver/gpio.h"
+#include "esp_log.h"
+
+static const char *TAG = "channel";
 
 #define CHANNELS_PIN_SEL  ((1ULL << CHANNEL_1_EN) | (1ULL << CHANNEL_2_EN) |\
                            (1ULL << CHANNEL_3_EN) | (1ULL << CHANNEL_4_EN))
@@ -42,11 +45,13 @@ static uint32_t get_gpio_num(enum channels channel)
 
 void channel_turn_on(enum channels channel)
 {
+    ESP_LOGI(TAG, "Turn on channel %d\n", channel);
     gpio_set_level(get_gpio_num(channel), HIGH);
 }
 
 void channel_turn_off(enum channels channel)
 {
+    ESP_LOGI(TAG, "Turn off channel %d\n", channel);
     gpio_set_level(get_gpio_num(channel), LOW);
 }
 
